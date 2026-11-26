@@ -1,24 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Kbd } from "@/components/ui/kbd";
 import { useMap } from "@/lib/editor/store";
 import { useT } from "@/components/i18n-provider";
 import { nodeCount } from "@/lib/model";
-
-const coarse = "(pointer: coarse)";
-
-function useCoarsePointer(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = matchMedia(coarse);
-      mq.addEventListener("change", onChange);
-      return () => mq.removeEventListener("change", onChange);
-    },
-    () => matchMedia(coarse).matches,
-    () => false,
-  );
-}
+import { useCoarsePointer } from "@/lib/use-media-query";
 
 /**
  * The one thing a new map needs: how to add the next idea. Shown while the map is just its
@@ -33,7 +19,7 @@ export function FirstSteps() {
   return (
     <div
       role="note"
-      className="rise pointer-events-none absolute inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 flex justify-center sm:bottom-24"
+      className="rise pointer-events-none absolute left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(4.75rem+max(0.5rem,env(safe-area-inset-bottom)))] z-10 flex justify-center sm:bottom-24"
     >
       <p className="max-w-md rounded-xl bg-foreground px-3.5 py-2.5 text-center text-sm text-pretty text-background shadow-md">
         {touch ? (

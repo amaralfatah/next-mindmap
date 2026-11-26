@@ -18,6 +18,7 @@ import { useSession } from "@/lib/auth/client";
 import { AuthButton } from "@/components/auth-button";
 import { loadMap, subscribe, UnauthorizedError } from "@/lib/storage";
 import { createDemoMap } from "@/lib/sample";
+import { cn } from "@/lib/utils";
 import { Canvas } from "./canvas";
 import { DemoContext, useIsDemo } from "./demo-context";
 import { FirstSteps } from "./first-steps";
@@ -72,7 +73,8 @@ function CrossTabNotice({ mapId }: { mapId: string }) {
   const [changed, setChanged] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const saveState = useEditor((s) => s.saveState);
-  const overwrite = useEditor((s) => s.overwrite);
+  const searchOpen = useEditor((s) => s.search.open);
+  const overwrite = useEditor.getState().overwrite;
   const router = useRouter();
 
   useEffect(
@@ -105,7 +107,12 @@ function CrossTabNotice({ mapId }: { mapId: string }) {
   if (!showDeleted && !showChanged && !showSignedOut) return null;
 
   return (
-    <div className="pointer-events-auto absolute inset-x-2 top-16 z-30 mx-auto max-w-xl">
+    <div
+      className={cn(
+        "pointer-events-auto absolute left-[max(0.5rem,env(safe-area-inset-left))] right-[max(0.5rem,env(safe-area-inset-right))] top-[calc(max(0.625rem,env(safe-area-inset-top))+3.5rem)] z-30 mx-auto max-w-xl",
+        searchOpen && "max-md:top-[calc(max(0.625rem,env(safe-area-inset-top))+6.75rem)]",
+      )}
+    >
       {showSignedOut ? (
         <Notice tone="warn" icon={<LogInIcon />} actions={<AuthButton />}>
           {t.editor.signedOut}
@@ -154,7 +161,7 @@ function CrossTabNotice({ mapId }: { mapId: string }) {
 function Message({ title, body, signIn }: { title: string; body: string; signIn?: boolean }) {
   const t = useT();
   return (
-    <main className="dot-paper grid min-h-dvh place-items-center p-6">
+    <main className="dot-paper grid min-h-dvh place-items-center ps-[max(1.5rem,env(safe-area-inset-left))] pe-[max(1.5rem,env(safe-area-inset-right))] py-6">
       <div className="rise max-w-sm text-center">
         <Wordmark className="mb-8" />
         <h1 className="text-2xl font-bold">{title}</h1>
@@ -162,7 +169,7 @@ function Message({ title, body, signIn }: { title: string; body: string; signIn?
         {signIn ? (
           <AuthButton cta={t.auth.signInToOpen} className="mt-6" />
         ) : (
-          <Button className="mt-6" nativeButton={false} render={<Link href="/maps" />}>
+          <Button className="mt-6 pointer-coarse:h-11" nativeButton={false} render={<Link href="/maps" />}>
             {t.editor.back}
           </Button>
         )}

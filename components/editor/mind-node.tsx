@@ -114,7 +114,7 @@ function AddButton({ label, onClick, className }: { label: string; onClick: () =
       title={label}
       className={cn(
         // The ::before pad grows the 20px dot into a fingertip-sized target without changing its look.
-        "nodrag nopan pointer-events-auto relative grid shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground shadow-md shadow-primary/25 transition-[scale,filter] duration-120 ease-out before:absolute before:-inset-2 before:content-[''] hover:scale-110 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 active:duration-0",
+        "nodrag nopan pointer-events-auto relative grid shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground shadow-md shadow-primary/25 transition-[scale,filter] duration-120 ease-out before:absolute before:-inset-2 before:content-[''] pointer-coarse:before:-inset-3 hover:scale-110 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 active:duration-0",
         "size-5",
         className,
       )}
@@ -146,7 +146,7 @@ function MindNodeView({ data }: NodeProps<MindFlowNode>) {
           title={node.link}
           onClick={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
-          className="nodrag mt-[3px] shrink-0 opacity-60 transition-opacity hover:opacity-100"
+          className="nodrag relative mt-[3px] shrink-0 opacity-60 transition-opacity hover:opacity-100 pointer-coarse:before:content-[''] pointer-coarse:before:absolute pointer-coarse:before:-inset-2"
         >
           <Link2Icon className="size-3.5" />
         </a>
@@ -264,7 +264,7 @@ function MindNodeView({ data }: NodeProps<MindFlowNode>) {
                 : t.editor.collapse
             }
             className={cn(
-              "nodrag nopan pointer-events-auto absolute z-20 place-items-center rounded-full transition-transform duration-120 ease-out active:scale-95 [@media(hover:hover)]:hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring before:absolute before:-inset-2 before:content-['']",
+              "nodrag nopan pointer-events-auto absolute z-20 place-items-center rounded-full transition-transform duration-120 ease-out active:scale-95 [@media(hover:hover)]:hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring before:absolute before:-inset-2 before:content-[''] pointer-coarse:before:-inset-3.5",
               node.collapsed && box.hidden > 0
                 ? "flex h-4 min-w-4 px-1 text-[10px] font-bold font-mono tabular-nums shadow-xs"
                 : "grid size-3.5 border-[2px] bg-background",

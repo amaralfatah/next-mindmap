@@ -166,21 +166,21 @@ export function EmoticonPicker({
       <PopoverContent
         side={side}
         align={align}
-        className="w-[310px] p-2.5 shadow-xl sm:w-[330px]"
+        className="w-[min(330px,calc(100vw-1rem))] p-2.5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
         onPointerDown={(e) => e.stopPropagation()}
       >
         {/* Search & Placement Controls */}
         <div className="flex flex-col gap-2">
           <div className="relative flex items-center">
-            <SearchIcon className="pointer-events-none absolute left-2.5 size-3.5 text-muted-foreground" />
+            <SearchIcon className="pointer-events-none absolute start-2.5 size-3.5 text-muted-foreground" />
             <input
               ref={searchInputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.editor.emoticonSearch}
-              className="h-8 w-full rounded-lg border border-border/80 bg-background pl-8 pr-7 text-xs outline-none focus-visible:ring-1 focus-visible:ring-ink"
+              className="h-8 w-full rounded-lg border border-border/80 bg-background ps-8 pe-8 text-base outline-none focus-visible:ring-1 focus-visible:ring-ink sm:text-xs pointer-coarse:h-10"
             />
             {query && (
               <button
@@ -189,10 +189,10 @@ export function EmoticonPicker({
                   setQuery("");
                   searchInputRef.current?.focus();
                 }}
-                className="absolute right-2 grid size-4 place-items-center rounded-full text-muted-foreground hover:text-foreground"
+                className="absolute end-1.5 grid size-5 place-items-center rounded-full text-muted-foreground hover:text-foreground pointer-coarse:size-8"
                 aria-label={t.editor.emoticonClearSearch}
               >
-                <XIcon className="size-3" />
+                <XIcon className="size-3.5" />
               </button>
             )}
           </div>
@@ -206,7 +206,7 @@ export function EmoticonPicker({
                 onClick={() => setPlacement("prepend")}
                 aria-pressed={placement === "prepend"}
                 className={cn(
-                  "rounded px-2 py-0.5 font-medium transition-colors",
+                  "rounded px-2 py-0.5 font-medium transition-colors pointer-coarse:min-h-9",
                   placement === "prepend" ? "bg-background text-foreground shadow-2xs" : "hover:text-foreground",
                 )}
               >
@@ -217,7 +217,7 @@ export function EmoticonPicker({
                 onClick={() => setPlacement("append")}
                 aria-pressed={placement === "append"}
                 className={cn(
-                  "rounded px-2 py-0.5 font-medium transition-colors",
+                  "rounded px-2 py-0.5 font-medium transition-colors pointer-coarse:min-h-9",
                   placement === "append" ? "bg-background text-foreground shadow-2xs" : "hover:text-foreground",
                 )}
               >
@@ -237,7 +237,7 @@ export function EmoticonPicker({
                 onClick={() => setActiveCategory(cat.id)}
                 aria-pressed={activeCategory === cat.id}
                 className={cn(
-                  "relative flex shrink-0 flex-col items-center gap-0.5 px-1.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+                  "relative flex shrink-0 flex-col items-center gap-0.5 px-1.5 py-1 text-[11px] font-medium transition-colors cursor-pointer pointer-coarse:min-h-11 pointer-coarse:justify-center",
                   activeCategory === cat.id ? "text-ink font-semibold" : "text-muted-foreground hover:text-foreground",
                 )}
                 title={cat.label}
@@ -253,16 +253,16 @@ export function EmoticonPicker({
         )}
 
         {/* Emoticon Grid Content */}
-        <div className="mt-2 max-h-[220px] overflow-y-auto px-0.5 [scrollbar-width:thin]">
+        <div className="mt-2 max-h-[min(220px,36dvh)] overflow-y-auto px-0.5 [scrollbar-width:thin]">
           {query ? (
             searchResults.length > 0 ? (
-              <div className="grid grid-cols-7 gap-1">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(2.35rem,1fr))] gap-1">
                 {searchResults.map((item) => (
                   <button
                     key={item.char}
                     type="button"
                     onClick={(e) => handleSelect(item.char, e)}
-                    className="grid size-9 place-items-center rounded-lg text-lg transition-transform duration-100 ease-out hover:scale-115 hover:bg-muted active:scale-95 cursor-pointer"
+                    className="grid h-9 w-full place-items-center rounded-lg text-lg transition-transform duration-100 ease-out hover:scale-115 hover:bg-muted active:scale-95 cursor-pointer pointer-coarse:h-10"
                     title={item.name}
                   >
                     {item.char}
@@ -289,7 +289,7 @@ export function EmoticonPicker({
                         key={`recent-${char}`}
                         type="button"
                         onClick={(e) => handleSelect(char, e)}
-                        className="grid size-8 place-items-center rounded-md text-base transition-transform duration-100 ease-out hover:scale-110 hover:bg-muted active:scale-95 cursor-pointer"
+                        className="grid size-8 place-items-center rounded-md text-base transition-transform duration-100 ease-out hover:scale-110 hover:bg-muted active:scale-95 cursor-pointer pointer-coarse:size-10"
                       >
                         {char}
                       </button>
@@ -306,7 +306,7 @@ export function EmoticonPicker({
                       key={item.char}
                       type="button"
                       onClick={(e) => handleSelect(item.char, e)}
-                      className="rounded-lg border border-border/80 bg-muted/40 px-2 py-1 font-mono text-xs text-foreground transition-all hover:border-ink hover:bg-background hover:text-ink active:scale-95 cursor-pointer"
+                      className="rounded-lg border border-border/80 bg-muted/40 px-2 py-1 font-mono text-xs text-foreground transition-all hover:border-ink hover:bg-background hover:text-ink active:scale-95 cursor-pointer pointer-coarse:min-h-10"
                       title={item.name}
                     >
                       {item.char}
@@ -314,13 +314,13 @@ export function EmoticonPicker({
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-7 gap-1 py-0.5">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(2.35rem,1fr))] gap-1 py-0.5">
                   {activeItems.map((item) => (
                     <button
                       key={item.char}
                       type="button"
                       onClick={(e) => handleSelect(item.char, e)}
-                      className="grid size-9 place-items-center rounded-lg text-lg transition-transform duration-100 ease-out hover:scale-115 hover:bg-muted active:scale-95 cursor-pointer"
+                      className="grid h-9 w-full place-items-center rounded-lg text-lg transition-transform duration-100 ease-out hover:scale-115 hover:bg-muted active:scale-95 cursor-pointer pointer-coarse:h-10"
                       title={item.name}
                     >
                       {item.char}

@@ -74,7 +74,7 @@ export function NodeStylePicker({ node, side = "top", align = "start", className
       >
         <PaintRoller />
       </PopoverTrigger>
-      <PopoverContent side={side} align={align} className="w-[280px] p-3 shadow-xl border bg-popover">
+      <PopoverContent side={side} align={align} className="w-[min(296px,calc(100vw-1rem))] p-3 shadow-xl border bg-popover">
         <input
           ref={colorInputRef}
           type="color"
@@ -90,7 +90,7 @@ export function NodeStylePicker({ node, side = "top", align = "start", className
             type="button"
             onClick={() => setTab("shape")}
             className={cn(
-              "relative flex-1 pb-2 pt-1 text-center text-sm font-semibold transition-colors cursor-pointer",
+              "relative flex-1 pb-2 pt-1 text-center text-sm font-semibold transition-colors cursor-pointer pointer-coarse:min-h-11 pointer-coarse:py-2",
               tab === "shape" ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -101,7 +101,7 @@ export function NodeStylePicker({ node, side = "top", align = "start", className
             type="button"
             onClick={() => setTab("border")}
             className={cn(
-              "relative flex-1 pb-2 pt-1 text-center text-sm font-semibold transition-colors cursor-pointer",
+              "relative flex-1 pb-2 pt-1 text-center text-sm font-semibold transition-colors cursor-pointer pointer-coarse:min-h-11 pointer-coarse:py-2",
               tab === "border" ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -128,7 +128,7 @@ export function NodeStylePicker({ node, side = "top", align = "start", className
               aria-label={t.editor.customColor}
               onClick={() => colorInputRef.current?.click()}
               className={cn(
-                "grid size-9 place-items-center rounded-xl transition-all duration-120 cursor-pointer active:scale-95",
+                "grid size-9 place-items-center rounded-xl transition-all duration-120 cursor-pointer active:scale-95 pointer-coarse:size-10",
                 isCustom
                   ? "bg-primary/15 text-primary ring-1.5 ring-primary/40"
                   : "hover:bg-muted/70",
@@ -154,7 +154,7 @@ export function NodeStylePicker({ node, side = "top", align = "start", className
               aria-label={t.editor.noColor}
               onClick={() => handleSelectColor(undefined)}
               className={cn(
-                "grid size-9 place-items-center rounded-xl transition-all duration-120 cursor-pointer active:scale-95",
+                "grid size-9 place-items-center rounded-xl transition-all duration-120 cursor-pointer active:scale-95 pointer-coarse:size-10",
                 isNone
                   ? "bg-primary/15 text-primary ring-1.5 ring-primary/40"
                   : "hover:bg-muted/70",
@@ -187,7 +187,7 @@ export function NodeStylePicker({ node, side = "top", align = "start", className
                   title={c}
                   onClick={() => handleSelectColor(c)}
                   className={cn(
-                    "grid size-9 place-items-center rounded-xl transition-all duration-120 cursor-pointer active:scale-95",
+                    "grid size-9 place-items-center rounded-xl transition-all duration-120 cursor-pointer active:scale-95 pointer-coarse:size-10",
                     isSelected
                       ? "bg-primary/15 text-primary ring-1.5 ring-primary/40"
                       : "hover:bg-muted/70",

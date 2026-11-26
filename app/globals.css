@@ -364,6 +364,12 @@
   font-size: 9px;
   opacity: 0.5;
 }
+@media (max-width: 639px) {
+  .mind-canvas .react-flow__attribution {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    left: max(0.5rem, env(safe-area-inset-left, 0px));
+  }
+}
 .mind-canvas .react-flow__attribution a {
   color: var(--muted-foreground);
 }

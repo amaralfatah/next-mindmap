@@ -55,10 +55,10 @@ function RenameForm({ title, onSave, onCancel }: { title: string; onSave: (t: st
         <Input value={value} onChange={(e) => setValue(e.target.value)} autoFocus onFocus={(e) => e.target.select()} maxLength={100} />
       </label>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="outline" onClick={onCancel} className="pointer-coarse:h-11">
           {t.dialogs.cancel}
         </Button>
-        <Button type="submit" disabled={!value.trim()}>
+        <Button type="submit" disabled={!value.trim()} className="pointer-coarse:h-11">
           {t.dialogs.save}
         </Button>
       </DialogFooter>
@@ -86,8 +86,8 @@ export function DeleteDialog({
           <AlertDialogDescription>{t.dialogs.deleteBody}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t.dialogs.cancel}</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={onConfirm}>
+          <AlertDialogCancel className="pointer-coarse:h-11">{t.dialogs.cancel}</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" onClick={onConfirm} className="pointer-coarse:h-11">
             {t.dialogs.deleteConfirm}
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -129,7 +129,7 @@ export function PasteOutlineDialog({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t.dialogs.pastePlaceholder}
-            className="max-h-[50dvh] min-h-52 font-mono text-[13px] leading-relaxed"
+            className="max-h-[38dvh] min-h-36 font-mono text-[13px] leading-relaxed sm:max-h-[50dvh] sm:min-h-52"
             autoFocus
             aria-label={t.dialogs.pasteTitle}
           />
@@ -138,10 +138,10 @@ export function PasteOutlineDialog({
             <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t.dialogs.pasteDefaultTitle} maxLength={100} />
           </label>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} className="pointer-coarse:h-11">
               {t.dialogs.cancel}
             </Button>
-            <Button type="submit" disabled={!text.trim()}>
+            <Button type="submit" disabled={!text.trim()} className="pointer-coarse:h-11">
               {t.dialogs.pasteCreate}
             </Button>
           </DialogFooter>

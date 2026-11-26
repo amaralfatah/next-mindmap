@@ -81,14 +81,14 @@ type Dialog =
 function MapCardSkeleton({ index }: { index: number }) {
   return (
     <li
-      className="rise group relative"
+      className="rise group relative @container"
       style={{ animationDelay: `${Math.min(index, 6) * 45}ms` }}
     >
       <div className="card-surface overflow-hidden rounded-2xl">
         <div className="aspect-[16/9] border-b bg-paper-2/70 p-3 flex items-center justify-center">
           <div className="size-8 rounded-full bg-muted/70 animate-pulse" />
         </div>
-        <div className="p-3 pr-12 space-y-2">
+        <div className="space-y-2 p-3 pe-12 @[320px]:p-3.5 @[320px]:pe-13 pointer-coarse:pe-14">
           <div className="h-5 w-3/4 rounded-md bg-muted/80 animate-pulse" />
           <div className="h-3.5 w-1/2 rounded-md bg-muted/50 animate-pulse" />
         </div>
@@ -117,7 +117,7 @@ function MapCard({
   const href = `/map?id=${encodeURIComponent(map.id)}`;
   return (
     <li
-      className="rise group relative"
+      className="rise group relative @container"
       style={{ animationDelay: `${Math.min(index, 12) * 35}ms` }}
     >
       <Link
@@ -127,9 +127,9 @@ function MapCard({
         <div className="aspect-[16/9] border-b bg-paper-2 p-3">
           <MapThumb map={map} />
         </div>
-        <div className="p-3 pr-12">
+        <div className="p-3 pe-12 @[320px]:p-3.5 @[320px]:pe-13 pointer-coarse:pe-14">
           <h3
-            className="truncate text-[17px] font-semibold"
+            className="truncate text-base font-semibold @[320px]:text-[17px]"
             title={map.title}
           >
             {map.title}
@@ -140,13 +140,14 @@ function MapCard({
           </p>
         </div>
       </Link>
-      <div className="absolute right-2 bottom-2.5">
+      <div className="absolute right-2 bottom-2.5 pointer-coarse:right-1.5 pointer-coarse:bottom-1.5">
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
               <Button
                 variant="ghost"
                 size="icon"
+                className="pointer-coarse:size-11"
                 aria-label={t.home.mapActions(map.title)}
               />
             }
@@ -322,7 +323,7 @@ export function Home({ view }: { view: "landing" | "maps" }) {
         data-scrolled={scrolled}
         className="material sticky top-0 z-20 border-b border-transparent bg-background/72 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-180 transition-[border-color] duration-200 ease-out data-[scrolled=true]:border-border"
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] sm:ps-[max(1.5rem,env(safe-area-inset-left))] sm:pe-[max(1.5rem,env(safe-area-inset-right))]">
           <Link
             href={signedIn ? "/maps" : "/"}
             className="flex items-center rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -331,8 +332,8 @@ export function Home({ view }: { view: "landing" | "maps" }) {
           </Link>
           <div className="flex-1" />
           {hasMaps && (
-            <Button onClick={newMap} disabled={busy} className="shrink-0">
-              <PlusIcon data-icon="inline-start" />
+            <Button onClick={newMap} disabled={busy} className="shrink-0 max-sm:size-9 max-sm:p-0 pointer-coarse:max-sm:size-11">
+              <PlusIcon data-icon="inline-start" className="sm:me-0" />
               <span className="max-sm:sr-only">{t.home.newMap}</span>
             </Button>
           )}
@@ -343,7 +344,7 @@ export function Home({ view }: { view: "landing" | "maps" }) {
 
       <main
         id="main"
-        className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-16 sm:px-6"
+        className="mx-auto flex w-full max-w-6xl flex-1 flex-col ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] pb-16 sm:ps-[max(1.5rem,env(safe-area-inset-left))] sm:pe-[max(1.5rem,env(safe-area-inset-right))]"
       >
         {broken > 0 && (
           <div className="pt-2">
@@ -373,9 +374,9 @@ export function Home({ view }: { view: "landing" | "maps" }) {
           <section aria-label={t.home.loading} className="pt-8" role="status" aria-busy="true">
             <div className="flex flex-wrap items-end gap-3">
               <div className="h-9 w-40 rounded-lg bg-muted/70 animate-pulse" />
-              <div className="ml-auto h-9 w-48 rounded-lg bg-muted/50 animate-pulse max-sm:hidden" />
+              <div className="ms-auto h-9 w-48 rounded-lg bg-muted/50 animate-pulse max-sm:hidden" />
             </div>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(17rem,100%),1fr))] gap-4 sm:gap-5">
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <MapCardSkeleton key={i} index={i} />
               ))}
@@ -384,15 +385,15 @@ export function Home({ view }: { view: "landing" | "maps" }) {
         ) : loadError ? null : !hasMaps ? (
           <section className="grid items-center gap-8 pt-8 pb-12 sm:gap-10 lg:my-auto lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-10">
             <div className="rise">
-              <h1 className="text-[clamp(2.5rem,5.2vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">
+              <h1 className="text-[clamp(2.125rem,1.45rem+3.4vw,4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">
                 {t.home.heroTitle}
               </h1>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-pretty text-muted-foreground">
+              <p className="mt-5 max-w-md text-[clamp(1rem,0.94rem+0.3vw,1.125rem)] leading-relaxed text-pretty text-muted-foreground">
                 {t.home.heroLead}
               </p>
               {signedIn ? (
                 <>
-                  <div className="mt-8 flex flex-wrap items-center gap-2">
+                  <div className="mt-8 flex flex-wrap items-center gap-2.5">
                     <Button
                       size="lg"
                       className="h-11 px-5 text-[15px]"
@@ -408,14 +409,14 @@ export function Home({ view }: { view: "landing" | "maps" }) {
                     type="button"
                     onClick={openSample}
                     disabled={busy}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-ink underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-ink underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 pointer-coarse:min-h-11"
                   >
                     {t.home.sample}
                     <ArrowRightIcon className="size-3.5" aria-hidden />
                   </button>
                 </>
               ) : (
-                <div className="mt-8 flex flex-wrap items-center gap-2">
+                <div className="mt-8 flex flex-wrap items-center gap-2.5">
                   <AuthButton cta={t.auth.signInToStart} />
                   <Button
                     variant="outline"
@@ -438,25 +439,25 @@ export function Home({ view }: { view: "landing" | "maps" }) {
           </section>
         ) : (
           <section aria-labelledby="maps-title" className="pt-8">
-            <div className="flex flex-wrap items-end gap-3">
+            <div className="flex flex-wrap items-center gap-3 sm:items-end">
               <h1
                 id="maps-title"
-                className="mr-auto text-[2rem] leading-tight font-bold tracking-[-0.025em]"
+                className="me-auto text-[clamp(1.625rem,1.4rem+1.1vw,2rem)] leading-tight font-bold tracking-[-0.025em]"
               >
                 {t.home.yourMaps}
               </h1>
-              <div className="relative w-full sm:w-64">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <div className="relative order-3 w-full sm:order-none sm:w-64">
+                <SearchIcon className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.home.searchPlaceholder}
                   aria-label={t.home.searchPlaceholder}
-                  className="h-9 pl-8"
+                  className="h-10 ps-8 sm:h-9 pointer-coarse:h-11"
                 />
               </div>
-              <div className="flex gap-2">{actions()}</div>
+              <div className="flex shrink-0 gap-2 [&_button]:pointer-coarse:h-11">{actions()}</div>
             </div>
             {filtered.length === 0 ? (
               <div className="py-16 text-center">
@@ -467,13 +468,13 @@ export function Home({ view }: { view: "landing" | "maps" }) {
                   variant="outline"
                   size="sm"
                   onClick={() => setQuery("")}
-                  className="mt-4"
+                  className="mt-4 pointer-coarse:h-10"
                 >
                   {t.home.clearSearch}
                 </Button>
               </div>
             ) : (
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(17rem,100%),1fr))] gap-4 sm:gap-5">
                 {filtered.map((map, i) => (
                   <MapCard
                     key={map.id}
@@ -491,13 +492,13 @@ export function Home({ view }: { view: "landing" | "maps" }) {
         )}
       </main>
 
-      <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 text-xs text-muted-foreground sm:px-6">
+      <footer className="border-t pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] py-4 text-xs text-muted-foreground sm:ps-[max(1.5rem,env(safe-area-inset-left))] sm:pe-[max(1.5rem,env(safe-area-inset-right))]">
           <a
             href="https://sararia.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
           >
             © {new Date().getFullYear()} {t.home.madeBy}
           </a>

@@ -149,25 +149,27 @@ export function AuthButton({ className, cta, compact }: { className?: string; ct
             <Button
               variant="ghost"
               size="sm"
-              className={`relative size-8 overflow-hidden rounded-full p-0 border border-border/80 bg-muted/60 font-semibold text-xs hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring ${className ?? ""}`}
+              className={`relative size-8 rounded-full p-0 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-10 ${className ?? ""}`}
               aria-label={t.auth.userProfile}
             />
           }
         >
-          {user.image && !imageError ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={user.image}
-              alt={user.name || t.auth.avatarAlt}
-              referrerPolicy="no-referrer"
-              onError={() => setImageError(true)}
-              className="size-full rounded-full object-cover"
-            />
-          ) : (
-            <span className="flex size-full items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-xs">
-              {initial}
-            </span>
-          )}
+          <span className="block size-8 overflow-hidden rounded-full border border-border/80 bg-muted/60 font-semibold text-xs">
+            {user.image && !imageError ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={user.image}
+                alt={user.name || t.auth.avatarAlt}
+                referrerPolicy="no-referrer"
+                onError={() => setImageError(true)}
+                className="size-full rounded-full object-cover"
+              />
+            ) : (
+              <span className="flex size-full items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-xs">
+                {initial}
+              </span>
+            )}
+          </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56 p-1.5">
           <DropdownMenuGroup>
@@ -230,7 +232,7 @@ export function AuthButton({ className, cta, compact }: { className?: string; ct
             setErrorMsg(null);
             setDialogOpen(true);
           }}
-          className={`shrink-0 gap-1.5 text-xs font-medium pointer-coarse:h-9 pointer-coarse:min-w-9 ${className ?? ""}`}
+          className={`shrink-0 gap-1.5 text-xs font-medium pointer-coarse:h-10 pointer-coarse:min-w-10 ${className ?? ""}`}
         >
           <LogInIcon className="size-3.5" />
           <span className={compact ? "max-sm:sr-only" : undefined}>{t.auth.signIn}</span>
@@ -238,7 +240,7 @@ export function AuthButton({ className, cta, compact }: { className?: string; ct
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-[380px] p-6">
+        <DialogContent className="p-5 sm:max-w-[380px] sm:p-6">
           <DialogHeader className="text-center sm:text-center pb-2">
             <DialogTitle className="text-xl font-bold tracking-tight">
               {mode === "sign-in" ? t.auth.welcomeBack : t.auth.createAccount}
@@ -325,7 +327,7 @@ export function AuthButton({ className, cta, compact }: { className?: string; ct
               <Button
                 type="submit"
                 disabled={submitting}
-                className="w-full mt-1 h-9 font-medium"
+                className="w-full mt-1 h-10 sm:h-9 pointer-coarse:h-11 font-medium"
               >
                 {submitting ? (
                   <>
@@ -351,7 +353,7 @@ export function AuthButton({ className, cta, compact }: { className?: string; ct
                     setErrorMsg(null);
                     setMode("sign-up");
                   }}
-                  className="rounded-sm font-semibold text-ink underline underline-offset-2 outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="rounded-sm font-semibold text-ink underline underline-offset-2 outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50 pointer-coarse:inline-block pointer-coarse:py-1.5"
                 >
                   {t.auth.signUpAction}
                 </button>
@@ -365,7 +367,7 @@ export function AuthButton({ className, cta, compact }: { className?: string; ct
                     setErrorMsg(null);
                     setMode("sign-in");
                   }}
-                  className="rounded-sm font-semibold text-ink underline underline-offset-2 outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="rounded-sm font-semibold text-ink underline underline-offset-2 outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50 pointer-coarse:inline-block pointer-coarse:py-1.5"
                 >
                   {t.auth.signInAction}
                 </button>

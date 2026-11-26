@@ -18,7 +18,7 @@ const FLIP_BELOW = 132;
 const OFFSET_ABOVE = 14;
 const OFFSET_BELOW = 46;
 
-const button = "size-8 min-w-8 [&_svg:not([class*='size-'])]:size-4";
+const button = "size-8 min-w-8 pointer-coarse:size-10 pointer-coarse:min-w-10 [&_svg:not([class*='size-'])]:size-4";
 
 function Divider() {
   return <span aria-hidden className="mx-0.5 h-5 w-px shrink-0 bg-border" />;
@@ -71,7 +71,7 @@ export function FloatingToolbar({ dragging }: { dragging: boolean }) {
         key={selectedId}
         role="toolbar"
         aria-label={t.editor.nodeActions}
-        className="nodrag nopan flex items-center gap-0.5 glass rounded-2xl border p-1 animate-in fade-in zoom-in-95 duration-120 ease-out"
+        className="nodrag nopan flex max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-x-auto glass rounded-2xl border p-1 [scrollbar-width:none] animate-in fade-in zoom-in-95 duration-120 ease-out"
         onPointerDown={(e) => e.stopPropagation()}
         onDoubleClick={(e) => e.stopPropagation()}
       >

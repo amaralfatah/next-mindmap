@@ -16,6 +16,7 @@ import { useEditor, useMap } from "@/lib/editor/store";
 import { useT } from "@/components/i18n-provider";
 import { isRoot, relationPath } from "@/lib/layout";
 import { subtreeIds } from "@/lib/model";
+import { useCoarsePointer, useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 import { FloatingToolbar } from "./floating-toolbar";
 import { MindEdgeComponent, type MindFlowEdge } from "./mind-edge";
@@ -72,9 +73,9 @@ export function Canvas() {
   const cache = useRef(new Map<string, MindFlowNode>());
   const container = useRef<HTMLDivElement>(null);
   // On a phone the whole map only fits at an unreadable zoom, so open on the root at reading size.
-  const [narrow] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches);
+  const narrow = useMediaQuery("(max-width: 639px)");
   // On touch a swipe that starts on a node should scroll the map, so only the selected node drags.
-  const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
+  const touch = useCoarsePointer();
   useKeyboardInset();
 
   const dimmedIds = useMemo(() => {
@@ -311,7 +312,10 @@ export function Canvas() {
       {connectFrom && (
         <p
           role="status"
-          className="rise pointer-events-none absolute inset-x-3 top-16 z-20 mx-auto w-fit max-w-md rounded-xl bg-foreground/90 px-3.5 py-2 text-center text-sm text-background shadow-lg"
+          className={cn(
+            "rise pointer-events-none absolute left-[max(0.75rem,env(safe-area-inset-left))] right-[max(0.75rem,env(safe-area-inset-right))] top-[calc(max(0.625rem,env(safe-area-inset-top))+3.5rem)] z-20 mx-auto w-fit max-w-md rounded-xl bg-foreground/90 px-3.5 py-2 text-center text-sm text-background shadow-lg",
+            search.open && "max-md:top-[calc(max(0.625rem,env(safe-area-inset-top))+6.75rem)]",
+          )}
         >
           {t.editor.connecting}
         </p>

@@ -5,6 +5,7 @@ import {
   ChevronsDownUpIcon,
   ChevronsUpDownIcon,
   CornerDownRightIcon,
+  EllipsisIcon,
   ItalicIcon,
   Link2Icon,
   LinkIcon,
@@ -28,12 +29,8 @@ import { removeSelected } from "./actions";
 import { EmoticonPicker } from "./emoticon-picker";
 import { NodeStylePicker } from "./node-style-picker";
 
-/** Phones get a compact bar that fits 360px without scrolling; dividers and extras drop there. */
-const touch = "max-sm:size-10 max-sm:min-w-10";
-
-function Divider() {
-  return <span aria-hidden className="mx-0.5 h-5 w-px shrink-0 bg-border max-sm:hidden" />;
-}
+/** Phones get a compact bar that fits 360px without scrolling, with 44px touch height. */
+const touch = "h-11 w-9.5 min-w-9.5 min-[380px]:w-10 min-[380px]:min-w-10";
 
 /** Accepts "example.com" as well as full URLs; only http(s) is kept. */
 function normalizeLink(raw: string): string | undefined {
@@ -49,17 +46,77 @@ function normalizeLink(raw: string): string | undefined {
 
 type PickerProps = { side?: "top" | "bottom"; className?: string };
 
-export function LinkEditor({ node, side = "top", className = "max-sm:hidden" }: { node: MindNode } & PickerProps) {
+function LinkForm({
+  node,
+  draft,
+  setDraft,
+  onDone,
+  autoFocus,
+}: {
+  node: MindNode;
+  draft: string;
+  setDraft: (value: string) => void;
+  onDone: () => void;
+  autoFocus?: boolean;
+}) {
   const t = useT();
   const patch = useEditor((s) => s.patch);
-  const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState(node.link ?? "");
 
   function save(e: FormEvent) {
     e.preventDefault();
     patch({ link: normalizeLink(draft) }, node.id);
-    setOpen(false);
+    onDone();
   }
+
+  return (
+    <form onSubmit={save} className="flex flex-wrap items-center gap-1.5">
+      <input
+        autoFocus={autoFocus}
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        placeholder={t.editor.linkPlaceholder}
+        aria-label={t.editor.link}
+        inputMode="url"
+        className="h-8 min-w-[8rem] flex-1 rounded-md border bg-background px-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm pointer-coarse:h-10"
+      />
+      <Button type="submit" size="sm" className="pointer-coarse:h-10 pointer-coarse:px-3">
+        {t.editor.linkSave}
+      </Button>
+      {node.link && (
+        <>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            nativeButton={false}
+            aria-label={t.editor.linkOpen}
+            title={t.editor.linkOpen}
+            className="pointer-coarse:size-10"
+            render={<a href={node.link} target="_blank" rel="noopener noreferrer" />}
+          >
+            <Link2Icon />
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            className="pointer-coarse:h-10"
+            onClick={() => {
+              patch({ link: undefined }, node.id);
+              onDone();
+            }}
+          >
+            {t.editor.linkRemove}
+          </Button>
+        </>
+      )}
+    </form>
+  );
+}
+
+export function LinkEditor({ node, side = "top", className }: { node: MindNode } & PickerProps) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(node.link ?? "");
 
   return (
     <Popover
@@ -89,46 +146,8 @@ export function LinkEditor({ node, side = "top", className = "max-sm:hidden" }: 
         </TooltipTrigger>
         <TooltipContent side={side}>{t.editor.link}</TooltipContent>
       </Tooltip>
-      <PopoverContent side={side} className="w-80 p-2">
-        <form onSubmit={save} className="flex items-center gap-1.5">
-          <input
-            autoFocus
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder={t.editor.linkPlaceholder}
-            aria-label={t.editor.link}
-            inputMode="url"
-            className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-          <Button type="submit" size="sm">
-            {t.editor.linkSave}
-          </Button>
-          {node.link && (
-            <>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                nativeButton={false}
-                aria-label={t.editor.linkOpen}
-                title={t.editor.linkOpen}
-                render={<a href={node.link} target="_blank" rel="noopener noreferrer" />}
-              >
-                <Link2Icon />
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  patch({ link: undefined }, node.id);
-                  setOpen(false);
-                }}
-              >
-                {t.editor.linkRemove}
-              </Button>
-            </>
-          )}
-        </form>
+      <PopoverContent side={side} className="w-[min(20rem,calc(100vw-1rem))] p-2">
+        <LinkForm node={node} draft={draft} setDraft={setDraft} onDone={() => setOpen(false)} autoFocus />
       </PopoverContent>
     </Popover>
   );
@@ -173,7 +192,7 @@ export function ColorPicker({ nodeId, side = "top", className = touch }: { nodeI
               aria-checked={!node.color}
               onClick={() => patch({ color: undefined }, nodeId)}
               className={cn(
-                "grid size-8 place-items-center rounded-full border border-dashed text-[10px] font-semibold text-muted-foreground transition-transform duration-140 ease-out active:scale-95 [@media(hover:hover)]:hover:scale-110",
+                "grid size-8 place-items-center rounded-full border border-dashed text-[10px] font-semibold text-muted-foreground transition-transform duration-140 ease-out active:scale-95 [@media(hover:hover)]:hover:scale-110 pointer-coarse:size-10",
                 !node.color && "ring-2 ring-ink ring-offset-2 ring-offset-popover",
               )}
               title={t.editor.autoColor}
@@ -192,12 +211,98 @@ export function ColorPicker({ nodeId, side = "top", className = touch }: { nodeI
               title={t.editor.colorNames[c]}
               onClick={() => patch({ color: c }, nodeId)}
               className={cn(
-                "size-8 rounded-full transition-transform duration-140 ease-out active:scale-95 [@media(hover:hover)]:hover:scale-110",
+                "size-8 rounded-full transition-transform duration-140 ease-out active:scale-95 [@media(hover:hover)]:hover:scale-110 pointer-coarse:size-10",
                 node.color === c && "ring-2 ring-ink ring-offset-2 ring-offset-popover",
               )}
               style={{ background: `var(--branch-${c})` }}
             />
           ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function MoreNodeActions({ node, isRoot, hasChildren }: { node: MindNode; isRoot: boolean; hasChildren: boolean }) {
+  const t = useT();
+  const s = useEditor.getState();
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(node.link ?? "");
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setDraft(node.link ?? "");
+        setOpen(next);
+      }}
+    >
+      <PopoverTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t.editor.moreActions}
+            className={cn(open && "bg-accent", touch)}
+          />
+        }
+      >
+        <EllipsisIcon />
+      </PopoverTrigger>
+      <PopoverContent side="top" align="end" className="w-[min(19.5rem,calc(100vw-1rem))] gap-2 p-2">
+        <div className="grid grid-cols-2 gap-1">
+          <Button
+            type="button"
+            variant="ghost"
+            aria-pressed={Boolean(node.bold)}
+            className="h-10 justify-start gap-2 rounded-lg px-2.5 text-sm font-normal aria-pressed:bg-accent"
+            onClick={() => s.patch({ bold: !node.bold })}
+          >
+            <BoldIcon />
+            {t.editor.bold}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            aria-pressed={Boolean(node.italic)}
+            className="h-10 justify-start gap-2 rounded-lg px-2.5 text-sm font-normal aria-pressed:bg-accent"
+            onClick={() => s.patch({ italic: !node.italic })}
+          >
+            <ItalicIcon />
+            {t.editor.italic}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            disabled={isRoot || !hasChildren}
+            className="h-10 justify-start gap-2 rounded-lg px-2.5 text-sm font-normal"
+            onClick={() => {
+              s.toggleCollapse();
+              setOpen(false);
+            }}
+          >
+            {node.collapsed ? <ChevronsUpDownIcon /> : <ChevronsDownUpIcon />}
+            {node.collapsed ? t.editor.expand : t.editor.collapse}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-10 justify-start gap-2 rounded-lg px-2.5 text-sm font-normal"
+            onClick={() => {
+              s.startConnect();
+              setOpen(false);
+            }}
+          >
+            <SplineIcon />
+            {t.editor.connect}
+          </Button>
+        </div>
+        <div className="border-t pt-2">
+          <p className="mb-1.5 flex items-center gap-1.5 px-0.5 text-xs font-medium text-muted-foreground">
+            <LinkIcon className="size-3.5" />
+            {t.editor.link}
+          </p>
+          <LinkForm node={node} draft={draft} setDraft={setDraft} onDone={() => setOpen(false)} />
         </div>
       </PopoverContent>
     </Popover>
@@ -217,98 +322,55 @@ export function NodeToolbar() {
   const hasChildren = node.childIds.length > 0;
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center ps-[max(0.5rem,env(safe-area-inset-left))] pe-[max(0.5rem,env(safe-area-inset-right))] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden">
       <div
         role="toolbar"
         aria-label={t.editor.nodeActions}
-        className="pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto max-sm:gap-0 glass rounded-2xl border p-1.5 [scrollbar-width:none]"
+        className="pointer-events-auto flex max-w-full items-center gap-0 overflow-x-auto glass rounded-2xl border p-1.5 [scrollbar-width:none]"
       >
         <IconButton
           label={t.editor.addChild}
-          text={t.editor.childShort}
           keys={["Tab"]}
           side="top"
           onClick={() => s.addChild()}
-          className="font-semibold text-ink max-sm:size-10 max-sm:min-w-10 max-sm:px-0 sm:h-9 sm:px-3 max-sm:[&>span]:hidden"
+          className={cn("font-semibold text-ink", touch)}
         >
           <CornerDownRightIcon />
         </IconButton>
         <IconButton
           label={t.editor.addSibling}
-          text={t.editor.siblingShort}
           keys={["Enter"]}
           side="top"
           onClick={() => s.addSibling()}
           disabled={isRoot}
-          className="font-semibold text-ink max-sm:size-10 max-sm:min-w-10 max-sm:px-0 sm:h-9 sm:px-3 max-sm:[&>span]:hidden"
+          className={cn("font-semibold text-ink", touch)}
         >
           <ListPlusIcon />
         </IconButton>
-        <Divider />
         <IconButton label={t.editor.edit} keys={["F2"]} side="top" onClick={() => s.startEdit()} className={touch}>
           <PencilIcon />
         </IconButton>
-        <Divider />
         <ColorPicker nodeId={selectedId} />
         <NodeStylePicker node={node} side="top" align="center" className={touch} />
         <EmoticonPicker node={node} side="top" align="center" className={touch} />
-        <IconButton
-          label={t.editor.bold}
-          keys={["Ctrl", "B"]}
-          side="top"
-          aria-pressed={Boolean(node.bold)}
-          className="aria-pressed:bg-accent max-sm:hidden"
-          onClick={() => s.patch({ bold: !node.bold })}
-        >
-          <BoldIcon />
-        </IconButton>
-        <IconButton
-          label={t.editor.italic}
-          keys={["Ctrl", "I"]}
-          side="top"
-          aria-pressed={Boolean(node.italic)}
-          className="aria-pressed:bg-accent max-sm:hidden"
-          onClick={() => s.patch({ italic: !node.italic })}
-        >
-          <ItalicIcon />
-        </IconButton>
         <IconButton
           label={t.editor.note}
           keys={["Ctrl", "."]}
           side="top"
           aria-pressed={notesOpen}
-          className={`aria-pressed:bg-accent ${touch}`}
+          className={cn("aria-pressed:bg-accent", touch)}
           onClick={() => s.setNotesOpen(!notesOpen)}
         >
           <StickyNoteIcon />
         </IconButton>
-        <LinkEditor key={node.id} node={node} />
-        <IconButton
-          label={t.editor.connect}
-          side="top"
-          onClick={() => s.startConnect()}
-          className="max-sm:hidden"
-        >
-          <SplineIcon />
-        </IconButton>
-        <IconButton
-          label={node.collapsed ? t.editor.expand : t.editor.collapse}
-          keys={["Space"]}
-          side="top"
-          onClick={() => s.toggleCollapse()}
-          disabled={isRoot || !hasChildren}
-          className="max-sm:hidden"
-        >
-          {node.collapsed ? <ChevronsUpDownIcon /> : <ChevronsDownUpIcon />}
-        </IconButton>
-        <Divider />
+        <MoreNodeActions key={node.id} node={node} isRoot={isRoot} hasChildren={hasChildren} />
         <IconButton
           label={t.editor.delete}
           keys={["Del"]}
           side="top"
           onClick={removeSelected}
           disabled={isRoot}
-          className={`hover:bg-destructive/10 hover:text-destructive ${touch}`}
+          className={cn("hover:bg-destructive/10 hover:text-destructive", touch)}
         >
           <Trash2Icon />
         </IconButton>
